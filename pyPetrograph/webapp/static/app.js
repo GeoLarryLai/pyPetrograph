@@ -132,6 +132,7 @@ AMICS_STEPS.push({title: "Files", lead: "Pick the three AMICS images of one samp
       await api("POST", "/api/open", b); V = {files: V.files}; Viewer.clear(); await finish(1); }}]);   // new sample: no view state or image from the last one
   }});
 // 2 Legend
+const OCR_MISSING = '<p class="hintt">Text reading (OCR) is greyed out because rapidocr and onnxruntime are not installed here; legend names stay swatch_1, swatch_2, ... and you type them in. onnxruntime has no Intel Mac build for Python 3.14. Use Python 3.10 to 3.13 to get OCR.</p>';
 AMICS_STEPS.push({title: "Legend", lead: "Check the mineral names read from the legend (OCR). Untick what to leave out, fix names and colours.",
   help: "Double-click a name to edit it. Click a colour square to change the colour. Changes are only saved by <b>Use this legend</b>.",
   controls: [["Show", "legend image / legend as used / mineral map on the left"], ["Use ☑", "untick to leave a mineral out (grains count as Unmapped)"],
@@ -147,8 +148,8 @@ AMICS_STEPS.push({title: "Legend", lead: "Check the mineral names read from the 
       <div class="tbl"><table class="t" id="lgT"></table></div>
       <div class="btns"><button id="lgAdd" title="Add a colour the OCR missed">+ Add legend entry</button><button id="lgDel" title="Delete the selected rows (Del)">Delete entry</button></div>
       <div class="btns"><button id="lgUndo" title="Undo the last edit (Z)">Undo</button><button id="lgRev" title="Selected rows back to OCR">Revert to OCR</button><button id="lgReset" title="All rows back to OCR">Reset all to OCR</button></div>
-      <div class="btns"><button id="lgLoad">Load saved</button><button id="lgOcr" title="Run OCR on the legend again">Read again (OCR)</button><button id="lgClear" class="danger">Clear saved…</button></div>
-      <pre class="hintt" id="lgRep" style="white-space:pre-wrap"></pre>`);
+      <div class="btns"><button id="lgLoad">Load saved</button><button id="lgOcr" title="Run OCR on the legend again" ${st.ocr ? "" : "disabled"}>Read again (OCR)</button><button id="lgClear" class="danger">Clear saved…</button></div>
+      <pre class="hintt" id="lgRep" style="white-space:pre-wrap"></pre>${st.ocr ? "" : OCR_MISSING}`);
     $("lgView").value = this.view; $("lgView").onchange = () => { this.view = $("lgView").value; this.show(); };
     const op = async (o, extra = {}) => { this.draw(await api("POST", "/api/legend/op", {op: o, ...extra})); };
     this.op = op;
@@ -247,7 +248,7 @@ AMICS_STEPS.push({title: "Scale", lead: "Optional: click both ends of the scale 
       <div class="f"><label>µm/px</label><input type="text" id="scUm" placeholder="from the line"><span></span></div>
       <p class="hintt" id="scInfo"></p>
       <div class="btns"><button id="scUndo" title="Z">Undo last point</button><button id="scReset" title="C">Reset line</button></div>
-      <div class="btns"><button id="scOcr">Check footer text (OCR)</button><button id="scClear" class="danger">Clear saved…</button></div><p class="hintt" id="scOcrT"></p>`);
+      <div class="btns"><button id="scOcr" ${v.ocr ? "" : "disabled"}>Check footer text (OCR)</button><button id="scClear" class="danger">Clear saved…</button></div><p class="hintt" id="scOcrT"></p>${v.ocr ? "" : OCR_MISSING}`);
     const op = async (o, x = {}) => this.draw(await api("POST", "/api/scale/op", {op: o, ...x})); this.op = op; this.strip = false;
     $("scLen").onchange = () => op("set", {length: $("scLen").value}); $("scUnit").onchange = () => op("set", {unit: $("scUnit").value}); $("scUm").onchange = () => op("set", {um: $("scUm").value});
     on("scUndo", "onclick", () => op("undo")); on("scReset", "onclick", () => op("reset")); on("scZoom", "onclick", () => this.zoom());

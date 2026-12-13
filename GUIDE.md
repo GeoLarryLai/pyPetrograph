@@ -237,7 +237,7 @@ Declared in [`pyproject.toml`](pyproject.toml) (`environment.yml` mirrors it as 
 
 | Install | Packages | Used by |
 |-------|----------|---------|
-| *(core)* | numpy, pillow, matplotlib, scikit-learn, scipy, geopandas, shapely, rasterio, affine, joblib, pandas, lightgbm, scikit-image, rapidocr, onnxruntime, fastapi, uvicorn | notebooks, legend OCR, browser app (`pypetrograph-app`) |
+| *(core)* | numpy, pillow, matplotlib, scikit-learn, scipy, geopandas, shapely, rasterio, affine, joblib, pandas, lightgbm, scikit-image, rapidocr and onnxruntime (not on Intel Macs with Python 3.14), fastapi, uvicorn | notebooks, legend OCR, browser app (`pypetrograph-app`) |
 | dev only: `pip install pytest httpx` | pytest, httpx | test suite |
 
 Notebook pop-up windows: `pip install PySide6-Essentials` (optional, not installed by default).

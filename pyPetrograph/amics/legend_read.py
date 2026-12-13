@@ -118,6 +118,12 @@ def read_legend_rows(path: PathLike) -> List[Dict[str, Any]]:
     return rows
 
 
+def ocr_available() -> bool:
+    """True when rapidocr and onnxruntime are installed (the app greys out its OCR buttons otherwise)."""
+    import importlib.util
+    return all(importlib.util.find_spec(m) is not None for m in ("rapidocr", "onnxruntime"))
+
+
 def _get_engine() -> Any:
     """Cached RapidOCR engine, or None when unavailable."""
     global _ENGINE, _ENGINE_FAILED

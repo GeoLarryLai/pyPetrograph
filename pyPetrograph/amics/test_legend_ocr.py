@@ -44,3 +44,19 @@ def test_example_legends(name, n, first):
     legend, _ = lr.read_legend(os.path.join(EX, name))
     assert len(legend) == n and next(iter(legend)) == first
     assert not any(k.startswith("swatch_") for k in legend)
+
+
+def test_ocr_availability_follows_installed_packages(monkeypatch):
+    from pyPetrograph.amics import legend_read
+    monkeypatch.setattr("importlib.util.find_spec", lambda name: None)
+    assert legend_read.ocr_available() is False
+    monkeypatch.undo()
+    import importlib.util
+    assert legend_read.ocr_available() == all(importlib.util.find_spec(m) for m in ("rapidocr", "onnxruntime"))
+
+
+def test_app_greys_out_ocr_buttons_without_ocr():
+    from pathlib import Path
+    import pyPetrograph.webapp as w
+    js = (Path(w.__file__).parent / "static" / "app.js").read_text(encoding="utf-8")
+    assert 'id="lgOcr"' in js and 'st.ocr ? "" : "disabled"' in js and 'v.ocr ? "" : "disabled"' in js and "const OCR_MISSING" in js

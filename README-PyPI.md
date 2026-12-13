@@ -1,6 +1,6 @@
 # pyPetrograph
 
-v0.4.1
+v0.4.2
 
 pyPetrograph is a Python toolkit for semi-automated, machine-learning-assisted thin-section petrography. It supports pixel classification and area proportions, mineral counting, grain segmentation, and micro-texture analysis, including an AMICS workflow using BSE images, mineral maps, and legends.
 

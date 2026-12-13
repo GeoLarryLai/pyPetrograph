@@ -21,7 +21,7 @@ Example thin-section images are in `example_data/`. Analyzed results go to `outp
 
 ## Installation
 
-Requires Python >=3.10.
+Requires Python >=3.10 (tested up to 3.14). On Intel Macs with Python 3.14, onnxruntime has no build, so legend text reading (OCR) is left out: the install still works, legend names become swatch_1, swatch_2, ... and the app greys out its OCR buttons. Use Python 3.10 to 3.13 on an Intel Mac to get OCR.
 
 ### Install from PyPI
 

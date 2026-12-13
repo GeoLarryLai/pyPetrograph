@@ -30,6 +30,6 @@ dependencies:
   - ipykernel
   - pip
   - pip:
-      - rapidocr>=3,<4              # legend OCR (base dependency; models bundled in pyPetrograph)
-      - onnxruntime
+      - "rapidocr>=3,<4; sys_platform != 'darwin' or platform_machine != 'x86_64' or python_version < '3.14'"   # legend OCR (base dependency; models bundled in pyPetrograph)
+      - "onnxruntime; sys_platform != 'darwin' or platform_machine != 'x86_64' or python_version < '3.14'"
       - PySide6-Essentials>=6.6     # notebook pop-up windows only, ~250 MB

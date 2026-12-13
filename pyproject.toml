@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyPetrograph"
-version = "0.4.1"
+version = "0.4.2"
 description = "A toolkit for semi-automated, ML-assisted thin-section petrography: porosity estimation, mineral counting, grain segmentation and micro-texture analysis"
 readme = "README-PyPI.md"
 requires-python = ">=3.10"
@@ -19,6 +19,8 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Operating System :: OS Independent",
     "Environment :: Web Environment",
     "Topic :: Scientific/Engineering :: GIS",
@@ -39,8 +41,9 @@ dependencies = [
     "lightgbm>=4",
     "scikit-image>=0.22",
     # legend OCR (notebook 4 and the app); PP-OCRv4 models bundled in pyPetrograph/ocr_models/
-    "rapidocr>=3,<4",
-    "onnxruntime",
+    # (no onnxruntime build exists for Intel Macs on Python 3.14, so the legend names stay swatch_1..N there)
+    "rapidocr>=3,<4; sys_platform != 'darwin' or platform_machine != 'x86_64' or python_version < '3.14'",
+    "onnxruntime; sys_platform != 'darwin' or platform_machine != 'x86_64' or python_version < '3.14'",
     # browser app (pypetrograph-app), ~11 MB, no Qt
     "fastapi>=0.110",
     "uvicorn>=0.27",

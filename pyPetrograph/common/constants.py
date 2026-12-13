@@ -210,8 +210,8 @@ SAM2_PACKAGES: List[Tuple[str, str]] = [
 
 # AMICS workflow: OCR for legend names and the BSE footer "PixelSize" text.
 AMICS_PACKAGES: List[Tuple[str, str]] = [
-    ("rapidocr", "rapidocr>=3,<4"),
-    ("onnxruntime", "onnxruntime"),
+    ("rapidocr", "rapidocr>=3,<4; sys_platform != 'darwin' or platform_machine != 'x86_64' or python_version < '3.14'"),
+    ("onnxruntime", "onnxruntime; sys_platform != 'darwin' or platform_machine != 'x86_64' or python_version < '3.14'"),
 ]
 
 # notebook pop-up windows (``pip install PySide6-Essentials``); checked, never auto-installed by notebooks

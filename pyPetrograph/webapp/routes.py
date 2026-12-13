@@ -12,6 +12,7 @@ from typing import Any, Dict, Optional
 
 import numpy as np
 
+from pyPetrograph.amics.legend_read import ocr_available
 from pyPetrograph.webapp.shell import JobRunner, mount_shell
 from pyPetrograph.webapp.state import DOWNSTREAM_KEYS, MINERAL_FIGURES, MISSING_FIG, SETTINGS_FIELDS, ORDER, TITLES, UserError, WebState, short_count
 
@@ -249,7 +250,7 @@ def create_app(state: Optional[WebState] = None, backend=None, testing: bool = F
     def legend_view():
         msg, kind = st.legend_state()
         return {"rows": st.legend_rows(), "report": "\n".join(S.legend_report[-6:]), "state": [msg, kind],
-                "can_undo": bool(st.legend_hist), "need_read": st.legend_read_for != S.legend_file,
+                "ocr": ocr_available(), "can_undo": bool(st.legend_hist), "need_read": st.legend_read_for != S.legend_file,
                 "saved": "legend" in S.saved()}
 
     @app.get("/api/legend")
@@ -343,7 +344,7 @@ def create_app(state: Optional[WebState] = None, backend=None, testing: bool = F
 
         return {"pts": st.pts, "length": st.length, "unit": st.unit, "um": st.um_text, "saved": st.saved_scale,
                 "info": st.sc_info(), "state": [msg, kind], "footer": S.footer, "h": h, "w": w,
-                "units": [u for u in ("µm", "mm", "nm") if u in UNIT_TO_UM], "done": "scale" in st.done}
+                "ocr": ocr_available(), "units": [u for u in ("µm", "mm", "nm") if u in UNIT_TO_UM], "done": "scale" in st.done}
 
     @app.get("/api/scale")
     def sc_get(activate: bool = False):
